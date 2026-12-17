@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 
 RUN git clone -b develop https://github.com/StefyGamer05/SSS2026.git /repo
 
-WORKDIR /repo/lab-banking-app/backend
+WORKDIR /repo/backend
 
 RUN pip install --no-cache-dir -r requirements.txt
 
