@@ -1,12 +1,17 @@
+# Stage 1: Compilazione clonando da GitHub
 FROM node:20-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
+RUN apk add --no-cache git
+
+RUN git clone https://github.com/StefyGamer05/SSS2026.git /repo
+
+WORKDIR /repo/lab-banking-app/frontend
+
 RUN npm install
-COPY . .
 RUN npm run build
 
+# Stage 2: Runtime Nginx
 FROM nginx:alpine
 WORKDIR /usr/share/nginx/html
-COPY --from=builder /app/dist/SomeBankingFrontend/browser .
+COPY --from=builder /repo/lab-banking-app/frontend/dist/SomeBankingFrontend/browser .
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
